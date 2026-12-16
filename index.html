@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10243a">
-  <title>English Check • A2–B1</title>
+  <title>Deutsch Sprechen • A2–B1</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172a3d;background:#edf3f7;font-synthesis:none}
     *{box-sizing:border-box}body{margin:0;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #da8439;outline-offset:3px}
@@ -15,116 +15,92 @@
     @media(max-width:800px){.app{padding:15px 12px 40px}.top{margin:4px 4px 17px}.top-note{display:none}.hero{border-radius:20px;padding:24px;align-items:start;flex-direction:column;gap:15px}.hero-pill{padding:7px 11px}.layout{display:flex;flex-direction:column;gap:12px;margin-top:12px}.panel{padding:16px}.panel h2,.panel-footer,.section-name,.numbers,.legend{display:none}.progress-label{margin-bottom:7px}.card{min-height:500px;border-radius:19px;padding:23px 18px}.question{margin-top:27px}.choice{min-height:64px}.metrics{grid-template-columns:repeat(3,1fr)} }
     @media(max-width:480px){.hero h1{font-size:31px}.hero p:last-child{font-size:13px}.kicker{font-size:11px}.question{font-size:24px}.actions{gap:9px}.btn{padding:12px 13px;font-size:14px;flex:1}.metrics{grid-template-columns:1fr}.metric{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px}.metric b{font-size:20px}.result-title{font-size:28px}.score-circle{width:84px;height:84px;font-size:23px}.card{min-height:470px}}
     @media(prefers-reduced-motion:reduce){.fill,.choice{transition:none}}
-  </style>
+  
+    .speak-box{background:#f0f7f8;border:1px solid #cfe7e8;border-radius:16px;padding:18px 20px;margin:22px 0 24px;color:#345363;line-height:1.5}
+    .speak-box b{display:block;color:#14766d;margin-bottom:5px}
+    .speak-box p{margin:0 0 16px}
+    .speak-box p:last-child{margin-bottom:0}
+    .glossary{display:grid;gap:10px}
+    .phrase{border:1px solid #dce6eb;border-left:4px solid #d9855a;border-radius:14px;padding:16px}
+    .phrase.ok{border-left-color:#29a797}
+    .phrase .de{font-weight:800;font-size:17px;line-height:1.4;margin:7px 0}
+    .phrase .uk{color:#14766d;font-weight:700;margin:0 0 8px;line-height:1.45}
+    .phrase .explain{color:#5d7685;font-size:13px;margin:0;line-height:1.5}
+    .listen{border:0;background:#eaf3f4;color:#295866;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:800;margin-top:12px}
+    @media(max-width:800px){.speak-box{margin:20px 0;padding:17px}}
+</style>
 </head>
 <body>
   <main class="app">
-    <header class="top"><div class="brand"><span class="mark">E.</span> English Check</div><span class="top-note">Самоперевірка • A2–B1 • приблизно 25–35 хвилин</span></header>
-    <section class="hero"><div><p class="eyebrow">Інтерактивний тест</p><h1>Який у тебе рівень англійської?</h1><p>70 завдань: 35 з лексики та 35 з граматики. Обирай одну відповідь і наприкінці подивись результат та пояснення.</p></div><span class="hero-pill">A2 → B1</span></section>
+    <header class="top"><div class="brand"><span class="mark">D.</span> Deutsch Sprechen</div><span class="top-note">Розмовні ситуації • A2–B1 • 30 завдань</span></header>
+    <section class="hero"><div><p class="eyebrow">Практика усного мовлення</p><h1>Що сказати німецькою?</h1><p>Спочатку відповідай уголос своїми словами. Потім відкривай варіанти й обирай найбільш доречну фразу. Переклади з’являться після завершення.</p></div><span class="hero-pill">A2 → B1</span></section>
     <div class="layout">
-      <aside class="panel" aria-label="Прогрес і навігація"><h2>Твій прогрес</h2><div class="progress-label"><span>Відповіді</span><strong id="progressText">0 / 70</strong></div><div class="track" role="progressbar" aria-label="Завершено" aria-valuemin="0" aria-valuemax="70" aria-valuenow="0" id="progressBar"><div class="fill" id="progressFill"></div></div><div class="legend"><span>Натисни номер, щоб перейти</span><span>● обрано</span></div><div class="section-name"><span>Лексика</span><span>1–35</span></div><div class="numbers" id="vocabNumbers"></div><div class="section-name"><span>Граматика</span><span>36–70</span></div><div class="numbers" id="grammarNumbers"></div><div class="panel-footer">Відповіді зберігаються в цьому браузері. Після завершення можна почати заново.</div></aside>
+      <aside class="panel" aria-label="Прогрес і навігація"><h2>Твій прогрес</h2><div class="progress-label"><span>Відповіді</span><strong id="progressText">0 / 30</strong></div><div class="track" role="progressbar" aria-label="Завершено" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progressBar"><div class="fill" id="progressFill"></div></div><div class="legend"><span>Натисни номер, щоб перейти</span><span>● обрано</span></div><div class="section-name"><span>Рівень A2</span><span>1–15</span></div><div class="numbers" id="a2Numbers"></div><div class="section-name"><span>Рівень B1</span><span>16–30</span></div><div class="numbers" id="b1Numbers"></div><div class="panel-footer">Прогрес зберігається в цьому браузері. Відповіді та переклади відкриються в кінці.</div></aside>
       <section class="card" id="content" aria-live="polite"></section>
     </div>
   </main>
   <script>
-  'use strict';
-  // q, four options, correct option (0–3), explanation, CEFR focus.
-  const vocab = [
-    ["I’m hungry. Let’s have ____.",["a meal","a ticket","a lesson","a meeting"],0,"A meal — прийом їжі.","A2"],
-    ["The opposite of ‘expensive’ is ____.",["cheap","heavy","wide","busy"],0,"Cheap означає «дешевий».","A2"],
-    ["Could you ____ a photo of us?",["take","make","do","get"],0,"Англійською кажуть take a photo.","A2"],
-    ["She works in a hospital and looks after sick people. She is a ____.",["nurse","pilot","chef","farmer"],0,"Nurse — медсестра або медбрат.","A2"],
-    ["We missed the bus, so we went home ____.",["on foot","by feet","with walk","in foot"],0,"On foot означає «пішки».","A2"],
-    ["Please be ____; the baby is sleeping.",["quiet","loud","noisy","angry"],0,"Quiet — тихий; be quiet — поводься тихо.","A2"],
-    ["I need to buy some bread. Where is the nearest ____?",["bakery","library","station","museum"],0,"Bakery — пекарня.","A2"],
-    ["The film starts at 7 p.m. Don’t be ____.",["late","early","ready","free"],0,"Don’t be late — «не запізнюйся».","A2"],
-    ["What’s the ____ today? It’s the fifteenth of December.",["date","time","weather","season"],0,"The fifteenth of December відповідає на запитання про дату.","A2"],
-    ["My phone has no battery. I need a ____.",["charger","keyboard","camera","screen"],0,"Charger — зарядний пристрій.","A2"],
-    ["I can’t ____ a new laptop right now; I don’t have enough money.",["afford","borrow","lend","earn"],0,"Afford означає «мати змогу собі дозволити».","B1"],
-    ["The train was ____ by two hours because of heavy snow.",["delayed","repaired","invited","reserved"],0,"A delayed train відправляється або прибуває із запізненням.","B1"],
-    ["Could you ____ the volume? I can hardly hear the music.",["turn up","turn off","put away","give up"],0,"Turn up the volume — зробити звук гучнішим.","B1"],
-    ["I’m looking ____ to seeing you next weekend.",["forward","after","through","around"],0,"Look forward to — чекати з нетерпінням.","B1"],
-    ["She made a good ____ on her first day at work.",["impression","expression","permission","decision"],0,"Make a good impression — справити гарне враження.","B1"],
-    ["The instructions were so ____ that I had to read them twice.",["confusing","confused","confident","convenient"],0,"Confusing описує те, що викликає плутанину.","B1"],
-    ["We need to ____ a solution before the deadline.",["come up with","look up to","get away with","catch up on"],0,"Come up with a solution — придумати рішення.","B1"],
-    ["The hotel is within walking ____ of the city centre.",["distance","length","space","direction"],0,"Within walking distance — на відстані, яку можна пройти пішки.","B1"],
-    ["I’d rather stay home ____ go out in this weather.",["than","from","to","over"],0,"У конструкції would rather A than B вживають than.","B1"],
-    ["He has a strong ____ of humour; he always makes us laugh.",["sense","feeling","mind","view"],0,"A sense of humour — почуття гумору.","B1"],
-    ["The company plans to ____ more staff next month.",["hire","fire","retire","resign"],0,"Hire — наймати працівників.","B1"],
-    ["I didn’t recognise her because she had ____ her hair colour.",["changed","exchanged","replaced","removed"],0,"Change your hair colour — змінити колір волосся.","B1"],
-    ["We had to ____ the meeting until Friday because the manager was ill.",["put off","put on","take off","set up"],0,"Put off a meeting — відкласти зустріч.","B1"],
-    ["The job requires previous ____ in customer service.",["experience","experiment","exercise","expectation"],0,"Experience — досвід роботи.","B1"],
-    ["I usually ____ notes while I’m listening to a lecture.",["take","do","have","put"],0,"Take notes — робити нотатки.","B1"],
-    ["This jacket doesn’t ____ me; it’s too small.",["fit","suit","match","belong"],0,"Fit стосується розміру одягу; suit — того, чи він пасує за стилем.","B1"],
-    ["I can’t ____ on my work when people are talking loudly.",["concentrate","consider","complain","compare"],0,"Concentrate on something — зосередитися на чомусь.","B1"],
-    ["If you don’t know the word, look it ____ in a dictionary.",["up","out","after","over"],0,"Look up a word — знайти слово в словнику.","B1"],
-    ["The café was very ____; we waited 40 minutes for our food.",["busy","empty","quiet","closed"],0,"Busy тут означає, що заклад переповнений відвідувачами.","B1"],
-    ["She’s very ____; you can always trust her to keep a promise.",["reliable","curious","creative","sensitive"],0,"Reliable — надійна людина.","B1"],
-    ["Our flight was cancelled, so the airline offered us a full ____.",["refund","reward","receipt","discount"],0,"A full refund — повне повернення коштів.","B1"],
-    ["I’ve run ____ of coffee. Can you buy some?",["out","off","away","down"],0,"Run out of something — коли щось закінчилося.","B1"],
-    ["The new rules will ____ everyone in the company.",["affect","effect","infect","reflect"],0,"Affect — дієслово «впливати на»; effect переважно іменник «наслідок».","B1"],
-    ["He apologised ____ being late.",["for","about","to","with"],0,"Apologise for something — вибачатися за щось.","B1"],
-    ["It was a ____ decision; we didn’t have time to think carefully.",["hasty","patient","steady","minor"],0,"Hasty — поспішний, ухвалений без достатніх роздумів.","B1"]
+  const questions = [
+    ["Ти вперше знайомишся з ровесником. Що скажеш?",["Schön, dich kennenzulernen.","Gute Besserung!","Bis gestern!","Mach dir keine Sorgen."],0,"Приємно з тобою познайомитися.","Так вітаються під час першого знайомства; dich — неформальне звертання.","A2"],
+    ["Співрозмовник сказав щось надто швидко. Попроси його повторити ввічливо.",["Könnten Sie das bitte wiederholen?","Könnten Sie das bitte bezahlen?","Könnten Sie das bitte vergessen?","Könnten Sie das bitte verschieben?"],0,"Чи не могли б Ви це повторити?","Könnten Sie ...? — ввічливе офіційне прохання.","A2"],
+    ["Ти шукаєш дорогу до вокзалу. Як запитаєш?",["Wie komme ich zum Bahnhof?","Wann kommt der Bahnhof?","Warum fährt der Bahnhof?","Wem gehört der Bahnhof?"],0,"Як мені дістатися до вокзалу?","Wie komme ich zu ...? — звичний спосіб спитати дорогу.","A2"],
+    ["Замов каву в кафе ввічливо.",["Ich hätte gern einen Kaffee, bitte.","Ich bin ein Kaffee, bitte.","Ich mache einen Kaffee, bitte.","Ich finde einen Kaffee, bitte."],0,"Я хотів би / хотіла б каву, будь ласка.","Ich hätte gern ... — природна ввічлива форма замовлення.","A2"],
+    ["Ти не зовсім зрозумів пояснення. Що скажеш?",["Ich verstehe das nicht ganz.","Ich sehe das nicht ganz.","Ich höre das nicht ganz.","Ich möchte das nicht ganz."],0,"Я не зовсім це розумію.","Nicht ganz пом’якшує фразу й означає «не зовсім».","A2"],
+    ["У магазині запитай ціну речі.",["Wie viel kostet das?","Wie lange kostet das?","Wie oft kostet das?","Wie spät kostet das?"],0,"Скільки це коштує?","Wie viel ...? запитує про ціну або кількість.","A2"],
+    ["Ти спізнився на зустріч. Вибачся.",["Entschuldigung, ich habe mich verspätet.","Entschuldigung, ich habe mich beeilt.","Entschuldigung, ich habe mich erholt.","Entschuldigung, ich habe mich gefreut."],0,"Вибачте, я запізнився / запізнилася.","Sich verspäten означає «запізнюватися».","A2"],
+    ["Ви закінчили вечерю в ресторані. Попроси рахунок.",["Könnten wir bitte zahlen?","Könnten wir bitte bestellen?","Könnten wir bitte anfangen?","Könnten wir bitte kochen?"],0,"Чи можемо ми, будь ласка, розрахуватися?","Zahlen — платити; у ресторані це природне прохання про розрахунок.","A2"],
+    ["Запитай друга, чи він вільний у суботу.",["Hast du am Samstag Zeit?","Hast du am Samstag Geld?","Hast du am Samstag Hunger?","Hast du am Samstag Recht?"],0,"Ти маєш час у суботу?","Zeit haben — мати час, бути вільним.","A2"],
+    ["Ти не можеш прийти сьогодні. Як повідомиш?",["Leider kann ich heute nicht kommen.","Leider darf ich heute nicht schlafen.","Leider muss ich heute nicht kommen.","Leider will ich heute nicht essen."],0,"На жаль, я сьогодні не можу прийти.","Leider ввічливо виражає жаль; nicht kommen — не прийти.","A2"],
+    ["Ти не знаєш, що замовити. Запитай офіціанта про пораду.",["Was können Sie empfehlen?","Was können Sie bezahlen?","Was können Sie vermeiden?","Was können Sie vergessen?"],0,"Що Ви можете порадити?","Empfehlen — рекомендувати.","A2"],
+    ["Куртка замала. Запитай про більший розмір.",["Haben Sie das eine Nummer größer?","Haben Sie das eine Nummer früher?","Haben Sie das eine Nummer schneller?","Haben Sie das eine Nummer lauter?"],0,"Чи є у Вас це на розмір більше?","Eine Nummer größer — на один розмір більше.","A2"],
+    ["У кімнаті спекотно. Запитай дозволу відчинити вікно.",["Darf ich das Fenster öffnen?","Soll ich das Fenster verlieren?","Muss ich das Fenster kaufen?","Kann ich das Fenster vergessen?"],0,"Можна мені відчинити вікно?","Darf ich ...? запитує про дозвіл.","A2"],
+    ["Друг захворів. Побажай йому одужання.",["Gute Besserung!","Guten Appetit!","Gute Reise!","Herzlichen Glückwunsch!"],0,"Одужуй! / Бажаю швидкого одужання!","Gute Besserung! кажуть хворій людині.","A2"],
+    ["Ти в новому місці й шукаєш туалет. Запитай ввічливо.",["Wo ist bitte die Toilette?","Wer ist bitte die Toilette?","Wann ist bitte die Toilette?","Warum ist bitte die Toilette?"],0,"Де, будь ласка, туалет?","Wo? запитує про місце.","A2"],
+    ["Тобі треба перенести призначену зустріч на четвер. Як попросиш?",["Könnten wir den Termin auf Donnerstag verschieben?","Könnten wir den Termin seit Donnerstag verschieben?","Könnten wir den Termin gegen Donnerstag vergessen?","Könnten wir den Termin aus Donnerstag bestellen?"],0,"Чи могли б ми перенести зустріч на четвер?","Einen Termin auf einen Tag verschieben — перенести зустріч на певний день.","B1"],
+    ["Ти ввічливо не погоджуєшся з думкою друга.",["Da bin ich anderer Meinung.","Da bin ich ganz deiner Meinung.","Da stimme ich dir vollkommen zu.","Da sehe ich das genauso."],0,"Тут я іншої думки.","Anderer Meinung sein — мати іншу думку.","B1"],
+    ["Ти хочеш уточнити, що саме мав на увазі співрозмовник.",["Was meinst du genau damit?","Wie heißt du genau damit?","Wann fährst du genau damit?","Wem gibst du genau damit?"],0,"Що саме ти маєш на увазі?","Damit відсилає до щойно сказаного.","B1"],
+    ["Ти хочеш долучитися до обговорення, не перебиваючи грубо.",["Darf ich kurz etwas dazu sagen?","Muss ich kurz etwas dazu kaufen?","Kann ich kurz etwas dazu verlieren?","Soll ich kurz etwas dazu absagen?"],0,"Можна я коротко щось додам?","Це ввічлива фраза, щоб узяти слово.","B1"],
+    ["Дві людини не можуть узгодити план. Запропонуй компроміс.",["Vielleicht finden wir einen Kompromiss.","Vielleicht vermeiden wir jede Lösung.","Vielleicht vergessen wir das Gespräch.","Vielleicht verbieten wir alle Vorschläge."],0,"Можливо, ми знайдемо компроміс.","Einen Kompromiss finden — знайти компроміс.","B1"],
+    ["Ти не впевнений, що задум спрацює. Як це висловиш?",["Ich bin mir nicht sicher, ob das klappt.","Ich bin mir sicher, dass das unmöglich ist.","Ich weiß genau, dass das klappt.","Ich verspreche dir, dass das klappt."],0,"Я не впевнений / не впевнена, чи це вийде.","Ich bin mir nicht sicher, ob ... — ввічливий спосіб висловити сумнів.","B1"],
+    ["Повернися до попередньої думки співрозмовника.",["Ich möchte noch einmal auf deinen Punkt zurückkommen.","Ich möchte deinen Punkt sofort vergessen.","Ich möchte über ein anderes Thema sprechen.","Ich möchte deinen Punkt nicht hören."],0,"Я хотів би / хотіла б ще раз повернутися до твоєї думки.","Auf einen Punkt zurückkommen — повернутися до раніше згаданої думки.","B1"],
+    ["Назви перевагу плану: він заощадить час.",["Ein Vorteil ist, dass wir Zeit sparen.","Ein Nachteil ist, dass wir Zeit sparen.","Ein Vorteil ist, dass wir Geld verlieren.","Ein Nachteil ist, dass wir später anfangen."],0,"Одна з переваг — те, що ми заощадимо час.","Ein Vorteil ist, dass ... — зручна фраза для аргументації.","B1"],
+    ["Поясни: якщо ви виїдете зараз, то прибудете вчасно.",["Wenn wir jetzt losfahren, kommen wir pünktlich an.","Wenn wir jetzt losfahren, verpassen wir den Zug.","Wenn wir später losfahren, kommen wir pünktlich an.","Wenn wir jetzt ankommen, fahren wir pünktlich los."],0,"Якщо ми зараз виїдемо, то прибудемо вчасно.","Wenn ... losfahren, ... pünktlich ankommen описує умову та результат.","B1"],
+    ["У ресторані тобі принесли не ту страву. Скажи про це ввічливо.",["Entschuldigung, aber ich habe etwas anderes bestellt.","Entschuldigung, aber ich habe nichts bezahlt.","Entschuldigung, aber ich habe schon gegessen.","Entschuldigung, aber ich habe etwas anderes gekocht."],0,"Вибачте, але я замовив / замовила інше.","Etwas anderes bestellt — замовив щось інше.","B1"],
+    ["Порівняй два боки пропозиції: дешевше, але довше.",["Einerseits ist es günstiger, andererseits dauert es länger.","Einerseits ist es teurer, andererseits dauert es kürzer.","Einerseits ist es günstiger, andererseits ist es schneller.","Einerseits ist es teurer, andererseits dauert es länger."],0,"З одного боку, це дешевше, а з іншого — займає більше часу.","Einerseits ... andererseits ... допомагає зіставити два аспекти.","B1"],
+    ["Попроси друга порадити, що б він зробив на твоєму місці.",["Was würdest du an meiner Stelle tun?","Was hast du gestern an meiner Stelle getan?","Was musst du an meiner Stelle kaufen?","Was darfst du an meiner Stelle sagen?"],0,"Що б ти зробив / зробила на моєму місці?","An meiner Stelle — на моєму місці; würdest du ... tun — умовна форма.","B1"],
+    ["Розкажи, що раніше часто їздив велосипедом на роботу.",["Früher bin ich oft mit dem Fahrrad zur Arbeit gefahren.","Morgen fahre ich oft mit dem Fahrrad zur Arbeit.","Gestern werde ich oft mit dem Fahrrad zur Arbeit fahren.","Früher bin ich nie mit dem Fahrrad zur Arbeit gefahren."],0,"Раніше я часто їздив / їздила на роботу велосипедом.","Früher позначає минулий період; bin ... gefahren — Perfekt.","B1"],
+    ["Ви з людиною по-різному зрозуміли домовленість. Як це м’яко сказати?",["Ich glaube, da haben wir uns missverstanden.","Ich glaube, da haben wir uns vorgestellt.","Ich glaube, da haben wir uns beworben.","Ich glaube, da haben wir uns verabschiedet."],0,"Думаю, тут ми неправильно зрозуміли одне одного.","Sich missverstehen — неправильно зрозуміти одне одного.","B1"],
+    ["Після обговорення ви погодили рішення. Підсумуй.",["Dann sind wir uns einig.","Dann sind wir uns fremd.","Dann sind wir uns unsicher.","Dann sind wir uns unbekannt."],0,"Тоді ми дійшли згоди.","Sich einig sein — бути згодними між собою.","B1"]
   ];
-  const grammar = [
-    ["She ____ to school by bus every day.",["goes","go","is going","went"],0,"Every day вказує на звичку: Present Simple, she goes.","A2"],
-    ["Look! It ____ outside.",["is raining","rains","rained","has rained"],0,"Look! вказує на дію зараз: Present Continuous.","A2"],
-    ["We ____ a great film last night.",["watched","watch","have watched","were watching"],0,"Last night — завершений час у минулому, Past Simple.","A2"],
-    ["There isn’t ____ milk in the fridge.",["any","some","many","a"],0,"У звичайному запереченні з незлічуваним milk вживаємо any.","A2"],
-    ["This book is ____ than that one.",["more interesting","most interesting","interestinger","interesting"],0,"Порівняльний ступінь довгого прикметника: more interesting.","A2"],
-    ["I ____ swim when I was five.",["could","can","may","must"],0,"Could передає вміння в минулому.","A2"],
-    ["They ____ visit their grandparents next Sunday; they’ve already bought tickets.",["are going to","go to","were going to","have gone to"],0,"Are going to виражає заплановану майбутню дію.","A2"],
-    ["How ____ apples do you need?",["many","much","a little","any"],0,"Apples — злічуваний іменник у множині: how many.","A2"],
-    ["There ____ a lot of people at the concert yesterday.",["were","was","are","is"],0,"People — множина, yesterday — минулий час: were.","A2"],
-    ["This is ____ umbrella, not mine.",["her","hers","she","she’s"],0,"Перед іменником umbrella потрібен присвійний прикметник her.","A2"],
-    ["I ____ my keys. I can’t get into the house.",["have lost","have lose","has lost","losing"],0,"Present Perfect: have lost. Ключів зараз немає.","B1"],
-    ["I ____ to Paris in 2022.",["went","have been","have gone","was going"],0,"Конкретний завершений час in 2022 вимагає Past Simple.","B1"],
-    ["While I ____ dinner, the phone rang.",["was cooking","cooked","have cooked","am cooking"],0,"Тривала дія в минулому, яку перервала інша: was cooking.","B1"],
-    ["If it rains tomorrow, we ____ at home.",["will stay","would stay","stayed","had stayed"],0,"Перший умовний тип: if + Present Simple, will + дієслово.","B1"],
-    ["If I had more free time, I ____ another language.",["would learn","will learn","learn","had learned"],0,"Другий умовний тип: if + Past Simple, would + дієслово.","B1"],
-    ["This bridge ____ in the 19th century.",["was built","built","has built","is building"],0,"Пасив у минулому: was built.","B1"],
-    ["The documents ____ tomorrow.",["will be sent","will send","are sending","sent"],0,"Документи отримують дію; майбутній пасив: will be sent.","B1"],
-    ["She said that she ____ tired.",["was","is","were","has been"],0,"Після said у розповіді про минуле зазвичай відбувається зсув is → was.","B1"],
-    ["That’s the man ____ helped me yesterday.",["who","which","where","whose"],0,"Who вводить означальне речення про людину, що виконує дію.","B1"],
-    ["I enjoy ____ books in English.",["reading","to read","read","to reading"],0,"Після enjoy вживається дієслово з -ing.","B1"],
-    ["She decided ____ for the job.",["to apply","applying","apply","applied"],0,"Після decide вживається to + інфінітив.","B1"],
-    ["You ____ smoke here. It’s prohibited.",["mustn’t","don’t have to","might not","needn’t"],0,"Mustn’t означає заборону; don’t have to — відсутність обов’язку.","B1"],
-    ["You ____ bring food; lunch is provided.",["don’t have to","mustn’t","shouldn’t","can’t"],0,"Don’t have to означає, що потреби немає.","B1"],
-    ["I’ve lived here ____ 2020.",["since","for","during","from"],0,"Since позначає початковий момент часу; for — тривалість.","B1"],
-    ["She has worked there ____ three years.",["for","since","from","at"],0,"For позначає проміжок часу — three years.","B1"],
-    ["By the time we arrived, the film ____.",["had started","started","has started","was starting"],0,"Фільм почався раніше за наше прибуття: Past Perfect.","B1"],
-    ["I used ____ a lot of video games when I was younger.",["to play","playing","play","played"],0,"Used to + інфінітив описує звичку в минулому.","B1"],
-    ["Neither answer ____ correct.",["is","am","be","have"],0,"Neither answer має значення однини: is.","B1"],
-    ["This is the first time I ____ sushi.",["have tried","tried","had tried","am trying"],0,"Після This is the first time зазвичай вживають Present Perfect.","B1"],
-    ["He asked me where I ____.",["lived","do live","did live","am live"],0,"У непрямому запитанні немає зворотного порядку слів; після asked — lived.","B1"],
-    ["The exam was ____ difficult that nobody finished early.",["so","such","too","enough"],0,"So + прикметник + that: so difficult that ...","B1"],
-    ["There were ____ people in the room that we couldn’t find a seat.",["so many","so much","such much","too much"],0,"People — злічувана множина: so many people that ...","B1"],
-    ["I’ll call you as soon as I ____ home.",["get","will get","got","would get"],0,"Після as soon as про майбутнє вживаємо Present Simple.","B1"],
-    ["She is interested ____ learning Spanish.",["in","on","at","for"],0,"Interested in + іменник або форма -ing.","B1"],
-    ["The problem needs ____ before we can continue.",["to be solved","to solve","solve","solved"],0,"Проблему потрібно розв’язати: needs to be solved.","B1"]
-  ];
-  const questions = [...vocab.map(x=>({kind:'Лексика',...unpack(x)})),...grammar.map(x=>({kind:'Граматика',...unpack(x)}))].map((q,index)=>{
-    // Stable order across reloads, varied correct answer positions.
+  const storageKey='deutsch-sprechen-a2-b1-v1';
+  const $=id=>document.getElementById(id);
+  const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Stable option order across reloads, with varied correct answer positions.
+  questions.forEach((q,index)=>{
     const order=[0,1,2,3];let seed=(index+1)*2654435761>>>0;
     for(let i=3;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let j=seed%(i+1);[order[i],order[j]]=[order[j],order[i]]}
-    return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)};
+    q[1]=order.map(i=>q[1][i]);q[2]=order.indexOf(q[2]);
   });
-  function unpack([q,options,answer,why,level]){return {q,options,answer,why,level}}
-  const storageKey='english-check-a2-b1-v1';
-  let answers=Array(70).fill(null), current=0, finished=false, filter='mistakes';
-  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved && Array.isArray(saved.answers) && saved.answers.length===70){answers=saved.answers.map((v,i)=>Number.isInteger(v)&&v>=0&&v<4?v:null);current=Math.max(0,Math.min(69,Number(saved.current)||0));finished=Boolean(saved.finished)&&answers.every(x=>x!==null)}}catch{}
-  const $=id=>document.getElementById(id);
-  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-  function save(){try{localStorage.setItem(storageKey,JSON.stringify({answers,current,finished}))}catch{}}
-  function progress(){let n=answers.filter(x=>x!==null).length;$('progressText').textContent=`${n} / 70`;$('progressFill').style.width=`${n/70*100}%`;$('progressBar').setAttribute('aria-valuenow',n);$('vocabNumbers').innerHTML=nav(0,35);$('grammarNumbers').innerHTML=nav(35,70)}
+  let answers=Array(30).fill(null),shown=Array(30).fill(false),current=0,finished=false;
+  try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&Array.isArray(saved.answers)&&saved.answers.length===30){
+    answers=saved.answers.map(v=>Number.isInteger(v)&&v>=0&&v<4?v:null);
+    shown=Array.isArray(saved.shown)&&saved.shown.length===30?saved.shown.map(Boolean):answers.map(v=>v!==null);
+    current=Math.max(0,Math.min(29,Number(saved.current)||0));
+    finished=Boolean(saved.finished)&&answers.every(v=>v!==null);
+  }}catch{}
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify({answers,shown,current,finished}))}catch{}}
   function nav(from,to){return questions.slice(from,to).map((_,i)=>{let n=from+i;return `<button type="button" class="number ${answers[n]!==null?'done':''} ${!finished&&n===current?'active':''}" data-jump="${n}" aria-label="Завдання ${n+1}${answers[n]!==null?', відповідь обрано':''}" ${!finished&&n===current?'aria-current="step"':''}>${n+1}</button>`}).join('')}
-  function render(){progress();if(finished){renderResult();return}let item=questions[current];$('content').innerHTML=`<div class="kicker"><span>${item.kind} · Завдання ${current+1} з 70</span><span class="badge">${item.level}</span></div><h2 class="question">${escapeHtml(item.q)}</h2><p class="prompt">Обери один правильний варіант.</p><div class="choices" role="group" aria-label="Варіанти відповіді">${item.options.map((o,i)=>`<button type="button" class="choice ${answers[current]===i?'selected':''}" data-choice="${i}" aria-pressed="${answers[current]===i}"><span class="letter">${'ABCD'[i]}</span><span>${escapeHtml(o)}</span></button>`).join('')}</div><div class="actions"><button type="button" class="btn secondary" id="prev" ${current===0?'disabled':''}>← Назад</button><button type="button" class="btn primary" id="next">${current===69?'Показати результат':'Далі →'}</button></div><div class="hint" id="hint" role="status"></div>`}
-  function next(){if(answers[current]===null){$('hint').textContent='Спочатку обери відповідь.';$('hint').classList.add('warning');return}if(current<69){current++;save();render();return}let missing=answers.indexOf(null);if(missing!==-1){current=missing;save();render();$('hint').textContent=`Залишилися питання без відповіді. Перейшли до №${missing+1}.`;$('hint').classList.add('warning');return}finished=true;save();render();window.scrollTo({top:0,behavior:'smooth'})}
-  function levelFor(total,b1){if(total>=53&&b1>=36)return {label:'B1',detail:'Ти впевнено впорався/впоралася із завданнями цього тесту на рівень B1.'};if(total>=44)return {label:'A2+ · близько до B1',detail:'База вже сильна. До стабільного B1 варто допрацювати теми з помилками.'};if(total>=25)return {label:'A2',detail:'Базові теми засвоєні, але для B1 ще потрібна практика.'};return {label:'Нижче A2 за цим тестом',detail:'Почни з базової лексики й граматики A2 та спробуй пройти тест знову пізніше.'}}
-  function renderResult(){const correct=questions.map((q,i)=>answers[i]===q.answer),total=correct.filter(Boolean).length,lex=correct.slice(0,35).filter(Boolean).length,gram=correct.slice(35).filter(Boolean).length,b1=correct.filter((ok,i)=>ok&&questions[i].level==='B1').length,level=levelFor(total,b1),miss=70-total;$('content').innerHTML=`<div class="kicker"><span>Підсумок тесту</span><span class="badge">${escapeHtml(level.label)}</span></div><div class="result-head" style="margin-top:23px"><div class="score-circle">${total}<small>/70</small></div><div><h2 class="result-title">${escapeHtml(level.label)}</h2><p class="result-sub">${escapeHtml(level.detail)}</p></div></div><div class="metrics"><div class="metric"><b>${lex}/35</b><span>Лексика</span></div><div class="metric"><b>${gram}/35</b><span>Граматика</span></div><div class="metric"><b>${b1}/50</b><span>Запитання B1</span></div></div><div class="result-note">Це орієнтовна оцінка читання, лексики й граматики, а не офіційне визначення CEFR. Для повнішої оцінки потрібні також аудіювання, письмо й розмовна мова. Рівень B1 тут вимагає щонайменше 53/70 загалом і 36/50 у питаннях B1.</div><h3 class="review-title">Розбір відповідей</h3><div class="review-controls"><button type="button" class="filter ${filter==='mistakes'?'active':''}" data-filter="mistakes">Помилки (${miss})</button><button type="button" class="filter ${filter==='all'?'active':''}" data-filter="all">Усі 70</button></div><div id="review"></div><button type="button" class="btn secondary restart" id="restart">Пройти заново</button>`;renderReview(correct)}
-  function renderReview(correct){let indices=questions.map((_,i)=>i).filter(i=>filter==='all'||!correct[i]);$('review').innerHTML=indices.length?indices.map(i=>{let q=questions[i];return `<article class="review-item ${correct[i]?'ok':'bad'}"><div class="review-meta">№${i+1} · ${q.kind} · ${q.level} · ${correct[i]?'Правильно':'Помилка'}</div><h4>${escapeHtml(q.q)}</h4><p>Твоя відповідь: ${escapeHtml(q.options[answers[i]])}</p>${correct[i]?'':`<p class="correct">Правильно: ${escapeHtml(q.options[q.answer])}</p>`}<p>${escapeHtml(q.why)}</p></article>`}).join(''):'<p>Чудово — помилок немає!</p>'}
-  document.addEventListener('click',e=>{let choice=e.target.closest('[data-choice]');if(choice&&!finished){answers[current]=Number(choice.dataset.choice);save();render();return}let jump=e.target.closest('[data-jump]');if(jump&&!finished){current=Number(jump.dataset.jump);save();render();return}if(e.target.closest('#prev')&&!finished&&current>0){current--;save();render();return}if(e.target.closest('#next')&&!finished){next();return}let f=e.target.closest('[data-filter]');if(f&&finished){filter=f.dataset.filter;renderResult();return}if(e.target.closest('#restart')){answers=Array(70).fill(null);current=0;finished=false;filter='mistakes';save();render();window.scrollTo({top:0,behavior:'smooth'})}});
-  document.addEventListener('keydown',e=>{if(finished||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||e.altKey||e.ctrlKey||e.metaKey)return;if('1234'.includes(e.key)){answers[current]=Number(e.key)-1;save();render()}else if(e.key==='ArrowRight'){next()}else if(e.key==='ArrowLeft'&&current>0){current--;save();render()}});
+  function progress(){const n=answers.filter(v=>v!==null).length;$('progressText').textContent=`${n} / 30`;$('progressFill').style.width=`${n/30*100}%`;$('progressBar').setAttribute('aria-valuenow',n);$('a2Numbers').innerHTML=nav(0,15);$('b1Numbers').innerHTML=nav(15,30)}
+  function render(){progress();if(finished){renderResult();return}const q=questions[current];
+    $('content').innerHTML=`<div class="kicker"><span>Ситуація ${current+1} з 30</span><span class="badge">${q[5]}</span></div><h2 class="question">${escapeHtml(q[0])}</h2><div class="speak-box"><b>Крок 1 · Скажи вголос</b><p>Уяви справжню розмову й вимов свою відповідь німецькою. Потім перевір, який вислів найкраще підходить.</p>${shown[current]?'':'<button type="button" class="btn primary" id="reveal">Показати варіанти</button>'}</div>${shown[current]?`<p class="prompt">Крок 2 · Обери найбільш доречну фразу.</p><div class="choices" role="group" aria-label="Варіанти відповіді">${q[1].map((o,i)=>`<button type="button" class="choice ${answers[current]===i?'selected':''}" data-choice="${i}" aria-pressed="${answers[current]===i}"><span class="letter">${'ABCD'[i]}</span><span lang="de">${escapeHtml(o)}</span></button>`).join('')}</div>` : ''}<div class="actions"><button type="button" class="btn secondary" id="prev" ${current===0?'disabled':''}>← Назад</button><button type="button" class="btn primary" id="next" ${answers[current]===null?'disabled':''}>${current===29?'Показати результат':'Далі →'}</button></div><div class="hint" id="hint" role="status"></div>`;
+  }
+  function next(){if(answers[current]===null)return;if(current<29){current++;save();render();return}const missing=answers.indexOf(null);if(missing!==-1){current=missing;save();render();$('hint').textContent=`Залишилися питання без відповіді. Перейшли до №${missing+1}.`;$('hint').classList.add('warning');return}finished=true;save();render();window.scrollTo({top:0,behavior:'smooth'})}
+  function levelFor(total,b1){if(total>=23&&b1>=11)return {label:'B1',detail:'Ти добре розпізнаєш доречні розмовні фрази на рівні B1.'};if(total>=19)return {label:'A2+ · близько до B1',detail:'Більшість ситуацій зрозуміла, але складніші фрази ще варто потренувати.'};if(total>=12)return {label:'A2',detail:'Базові повсякденні ситуації знайомі; потренуй фрази зі складніших діалогів.'};return {label:'Нижче A2 за цим тестом',detail:'Почни з коротких повсякденних фраз і повтори ситуації, у яких помилився/помилилася.'}}
+  function renderResult(){const correct=questions.map((q,i)=>answers[i]===q[2]),total=correct.filter(Boolean).length,a2=correct.slice(0,15).filter(Boolean).length,b1=correct.slice(15).filter(Boolean).length,level=levelFor(total,b1);
+    $('content').innerHTML=`<div class="kicker"><span>Підсумок тесту</span><span class="badge">${escapeHtml(level.label)}</span></div><div class="result-head" style="margin-top:23px"><div class="score-circle">${total}<small>/30</small></div><div><h2 class="result-title">${escapeHtml(level.label)}</h2><p class="result-sub">${escapeHtml(level.detail)}</p></div></div><div class="metrics"><div class="metric"><b>${a2}/15</b><span>Ситуації A2</span></div><div class="metric"><b>${b1}/15</b><span>Ситуації B1</span></div><div class="metric"><b>${Math.round(total/30*100)}%</b><span>Правильних відповідей</span></div></div><div class="result-note">Результат показує, наскільки вдало ти обираєш фрази для розмовних ситуацій. Вимову, швидкість і вільність мовлення цей тест автоматично не оцінює. Для позначки B1 потрібно щонайменше 23/30 загалом і 11/15 у ситуаціях B1.</div><h3 class="review-title">Фрази й переклад · усі 30</h3><div class="glossary">${questions.map((q,i)=>`<article class="phrase ${correct[i]?'ok':''}"><div class="review-meta">№${i+1} · ${q[5]} · ${correct[i]?'Правильно':'Помилка'}</div><p class="de" lang="de">${escapeHtml(q[1][q[2]])}</p><p class="uk">${escapeHtml(q[3])}</p><p class="explain">${escapeHtml(q[4])}</p>${correct[i]?'':`<p class="explain">Твій вибір: <span lang="de">${escapeHtml(q[1][answers[i]])}</span></p>`}${'speechSynthesis' in window? `<button type="button" class="listen" data-speak="${i}" aria-label="Прослухати фразу ${i+1}">🔊 Прослухати</button>`:''}</article>`).join('')}</div><button type="button" class="btn secondary restart" id="restart">Пройти заново</button>`;
+  }
+  document.addEventListener('click',e=>{const reveal=e.target.closest('#reveal');if(reveal&&!finished){shown[current]=true;save();render();return}const choice=e.target.closest('[data-choice]');if(choice&&!finished&&shown[current]){answers[current]=Number(choice.dataset.choice);save();render();return}const jump=e.target.closest('[data-jump]');if(jump&&!finished){current=Number(jump.dataset.jump);save();render();return}if(e.target.closest('#prev')&&!finished&&current>0){current--;save();render();return}if(e.target.closest('#next')&&!finished){next();return}const speak=e.target.closest('[data-speak]');if(speak&&finished&&'speechSynthesis' in window){const q=questions[Number(speak.dataset.speak)];speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(q[1][q[2]]);utterance.lang='de-DE';utterance.rate=.85;speechSynthesis.speak(utterance);return}if(e.target.closest('#restart')){answers=Array(30).fill(null);shown=Array(30).fill(false);current=0;finished=false;save();render();window.scrollTo({top:0,behavior:'smooth'})}});
+  document.addEventListener('keydown',e=>{if(finished||!shown[current]||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')||e.altKey||e.ctrlKey||e.metaKey)return;if('1234'.includes(e.key)){answers[current]=Number(e.key)-1;save();render()}else if(e.key==='ArrowRight'){next()}else if(e.key==='ArrowLeft'&&current>0){current--;save();render()}});
   render();
   </script>
 </body>
